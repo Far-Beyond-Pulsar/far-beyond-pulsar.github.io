@@ -48,7 +48,7 @@ function PlatformItem({ p }) {
   const Icon = p.icon;
   return (
     <div className="flex items-center gap-2.5 shrink-0">
-      <span className="w-5 h-5 flex items-center justify-center text-white/50">
+      <span className="w-5 h-5 flex items-center justify-center text-[color:var(--muted)]">
         {p.type === "img" ? (
           <Image
             src={p.logo}
@@ -64,10 +64,10 @@ function PlatformItem({ p }) {
           </div>
         )}
       </span>
-      <span className="font-mono text-[12px] uppercase tracking-[0.14em] text-white/40 whitespace-nowrap">
+      <span className="text-sm text-[color:var(--muted)] whitespace-nowrap">
         {p.label}
       </span>
-      <span className="mx-5 text-white/15">/</span>
+      <span className="mx-5 text-[color:var(--muted)]">/</span>
     </div>
   );
 }
@@ -98,14 +98,13 @@ export default function PlatformBar() {
   }, []);
 
   return (
-    <section className="py-0 px-0 border-y border-white/[0.07] bg-[#050506]">
+    <section className="py-0 px-0 border-y border-white/[0.07] bg-transparent">
       {/* Ledger header */}
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-5 pt-6 pb-4">
-        <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
-          <span className="w-8 h-px bg-[#38bdf8]/70" />
+      <div className="max-w-[1240px] mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-5 pt-6 pb-4">
+        <div className="text-sm text-[color:var(--accent-text)]">
           Target platforms
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/20">
+        <span className="text-sm text-[color:var(--muted)]">
           goal: one codebase · not every target ships yet
         </span>
       </div>

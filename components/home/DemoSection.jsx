@@ -1,12 +1,14 @@
 "use client";
 
+import styles from "./Sections.module.css";
+
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 
 // Minimal dark theme — hand-tuned to match the site palette
 const pulsarTheme = {
-  'code[class*="language-"]': { color: "#c9d1d9", fontFamily: "var(--font-mono)", fontSize: "13px", lineHeight: "1.7" },
+  'code[class*="language-"]': { color: "#c9d1d9", fontFamily: "var(--)", fontSize: "14px", lineHeight: "1.7" },
   'pre[class*="language-"]': { background: "transparent", margin: 0, padding: 0, overflow: "visible" },
   comment: { color: "#4a5568" },
   punctuation: { color: "#6b7280" },
@@ -124,8 +126,8 @@ export default function DemoSection() {
   const [active, setActive] = useState(0);
 
   return (
-    <section className="py-28 px-5 bg-[#030303]">
-      <div className="max-w-6xl mx-auto">
+    <section className={styles.demoSection}>
+      <div className={styles.inner}>
         {/* Header */}
         <motion.div
           className="max-w-xl mb-12"
@@ -134,14 +136,14 @@ export default function DemoSection() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5 }}
         >
-          <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40 mb-4">
-            <span className="w-8 h-px bg-[#38bdf8]/70" />
-            11 / Developer Experience
+          <p className={styles.label}>
+
+            Developer Experience
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4 leading-tight">
+          <h2 className={styles.heading}>
             Rust you already know.
           </h2>
-          <p className="text-white/45 text-base leading-relaxed">
+          <p className="text-[color:var(--muted)] text-base leading-relaxed">
             No custom scripting language to learn. Your game code is plain Rust,
             with proc-macros bridging it into the editor's visual systems.
           </p>
@@ -153,10 +155,10 @@ export default function DemoSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="rounded-md border border-white/[0.09] overflow-hidden bg-[#0b0c0e]"
+          className="rounded-md border border-white/[0.09] overflow-hidden bg-transparent"
         >
           {/* Tab bar */}
-          <div className="flex items-center gap-0 border-b border-white/[0.07] bg-[#0a0a0a] overflow-x-auto">
+          <div className="flex items-center gap-0 border-b border-white/[0.07] bg-transparent overflow-x-auto">
             {/* Window dots */}
             <div className="flex items-center gap-1.5 px-4 py-3 border-r border-white/[0.07] shrink-0">
               <span className="w-2.5 h-2.5 rounded-full bg-white/10" />
@@ -168,13 +170,13 @@ export default function DemoSection() {
               <button
                 key={i}
                 onClick={() => setActive(i)}
-                className={`relative px-5 py-3 font-mono text-[12px] uppercase tracking-[0.1em] transition-colors whitespace-nowrap ${
+                className={`relative px-5 py-3 text-sm transition-colors whitespace-nowrap ${
                   active === i
                     ? "text-white"
-                    : "text-white/35 hover:text-white/60"
+                    : "text-[color:var(--muted)] hover:text-white"
                 }`}
               >
-                <span className="text-[#38bdf8]/50 mr-2">{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[color:var(--accent-text)] mr-2">{String(i + 1).padStart(2, "0")}</span>
                 {tab.label}
                 {active === i && (
                   <motion.div
@@ -195,7 +197,7 @@ export default function DemoSection() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="text-[11px] text-white/25 font-mono"
+                  className="text-sm text-[color:var(--muted)] "
                 >
                   {TABS[active].file}
                 </motion.span>
@@ -213,7 +215,7 @@ export default function DemoSection() {
               transition={{ duration: 0.25 }}
               className="p-6 overflow-x-auto"
             >
-              <p className="text-xs text-white/30 mb-4">{TABS[active].description}</p>
+              <p className="text-sm text-[color:var(--muted)] mb-4">{TABS[active].description}</p>
               <SyntaxHighlighter
                 language="rust"
                 style={pulsarTheme}

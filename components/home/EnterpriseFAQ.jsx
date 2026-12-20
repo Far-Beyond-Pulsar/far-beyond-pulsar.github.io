@@ -1,3 +1,4 @@
+import styles from "./Sections.module.css";
 import { ChevronDown } from "lucide-react";
 
 const QUESTIONS = [
@@ -5,7 +6,7 @@ const QUESTIONS = [
     question: "Can we ship a commercial game on Pulsar without open-sourcing our game code?",
     answer: (
       <p>
-        <strong className="text-white">Yes.</strong> Your independently authored game code, assets, shaders, and modules can remain proprietary, and MPL-2.0 permits combining covered code with a larger proprietary work. If you distribute a game containing Pulsar code, you must make the corresponding MPL-covered source available to recipients and tell them how to obtain it. This includes unmodified covered files as well as covered modifications; preserve the applicable license notices and recipients’ MPL rights. The source does not have to be published for everyone, but your commercial EULA cannot restrict recipients’ rights in the covered source. See Mozilla’s <a className="text-[#38bdf8]/80 underline decoration-white/20 underline-offset-4 hover:text-[#7dd3fc]" href="https://www.mozilla.org/en-US/MPL/2.0/FAQ/" target="_blank" rel="noopener noreferrer">MPL-2.0 FAQ</a> for details.
+        <strong className="text-white">Yes.</strong> Your independently authored game code, assets, shaders, and modules can remain proprietary, and MPL-2.0 permits combining covered code with a larger proprietary work. If you distribute a game containing Pulsar code, you must make the corresponding MPL-covered source available to recipients and tell them how to obtain it. This includes unmodified covered files as well as covered modifications; preserve the applicable license notices and recipients’ MPL rights. The source does not have to be published for everyone, but your commercial EULA cannot restrict recipients’ rights in the covered source. See Mozilla’s <a className="text-[color:var(--accent-text)] underline decoration-white/20 underline-offset-4 hover:text-[color:var(--accent-text)]" href="https://www.mozilla.org/en-US/MPL/2.0/FAQ/" target="_blank" rel="noopener noreferrer">MPL-2.0 FAQ</a> for details.
       </p>
     ),
   },
@@ -63,33 +64,32 @@ const QUESTIONS = [
 
 export default function EnterpriseFAQ() {
   return (
-    <section id="enterprise-licensing" className="scroll-mt-20 border-t border-white/[0.08] px-5 py-24 font-sans sm:px-8 lg:px-12">
-      <div className="mx-auto max-w-4xl">
+    <section id="enterprise-licensing" className={styles.enterpriseFAQ}>
+      <div className={styles.inner}>
         <div className="mb-10">
-          <p className="mb-4 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
-            <span className="h-px w-8 bg-[#38bdf8]/70" />
+          <p className={styles.label}>
             Enterprise &amp; AAA Licensing
           </p>
-          <h2 className="mb-5 text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl">Licensing FAQ</h2>
-          <p className="max-w-3xl text-base leading-relaxed text-white/50 sm:text-lg">
-            Pulsar Engine is licensed under the <strong className="text-white/75">Mozilla Public License 2.0 (MPL-2.0)</strong>. Unlike strong copyleft licenses (such as the GPL) that affect entire linked applications, MPL-2.0 enforces <strong className="text-white/75">file-level copyleft</strong>. Combined with Pulsar’s plugin-driven architecture, this gives commercial studios full ownership over their proprietary game code, custom tools, and bespoke rendering tech—with zero royalties or seat fees.
+          <h2 className={styles.heading}>Licensing FAQ</h2>
+          <p className="max-w-3xl text-base leading-7 text-[color:var(--muted)]">
+            Pulsar Engine is licensed under the <strong className="text-white">Mozilla Public License 2.0 (MPL-2.0)</strong>. Unlike strong copyleft licenses (such as the GPL) that affect entire linked applications, MPL-2.0 enforces <strong className="text-white">file-level copyleft</strong>. Combined with Pulsar’s plugin-driven architecture, this gives commercial studios full ownership over their proprietary game code, custom tools, and bespoke rendering tech—with zero royalties or seat fees.
           </p>
         </div>
 
         <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
           {QUESTIONS.map(({ question, answer }) => (
             <details key={question} className="group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-base font-medium text-white/85 transition-colors hover:text-white [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left text-base font-semibold text-white transition-colors hover:text-white [&::-webkit-details-marker]:hidden">
                 <span>{question}</span>
-                <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-[#38bdf8]/70 transition-transform group-open:rotate-180" />
+                <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 text-[color:var(--accent-text)] transition-transform group-open:rotate-180" />
               </summary>
-              <div className="faq-answer max-w-3xl pb-6 pr-8 text-sm leading-7 text-white/55 sm:text-[15px]">{answer}</div>
+              <div className="faq-answer max-w-3xl pb-6 pr-8 text-sm leading-7 text-[color:var(--muted)] text-base">{answer}</div>
             </details>
           ))}
         </div>
 
-        <p className="mt-8 text-xs leading-6 text-white/35">
-          Disclaimer: This FAQ is provided for informational purposes to explain how Pulsar Engine’s architecture aligns with the Mozilla Public License 2.0 and does not constitute formal legal advice. Studio legal teams should review the full text of the <a className="text-[#38bdf8]/80 underline decoration-white/20 underline-offset-4 hover:text-[#7dd3fc]" href="https://www.mozilla.org/en-US/MPL/2.0/" target="_blank" rel="noopener noreferrer">MPL-2.0 License</a> with their counsel.
+        <p className="mt-8 text-sm leading-6 text-[color:var(--muted)]">
+          Disclaimer: This FAQ is provided for informational purposes to explain how Pulsar Engine’s architecture aligns with the Mozilla Public License 2.0 and does not constitute formal legal advice. Studio legal teams should review the full text of the <a className="text-[color:var(--accent-text)] underline decoration-white/20 underline-offset-4 hover:text-[color:var(--accent-text)]" href="https://www.mozilla.org/en-US/MPL/2.0/" target="_blank" rel="noopener noreferrer">MPL-2.0 License</a> with their counsel.
         </p>
       </div>
     </section>

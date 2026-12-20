@@ -109,7 +109,7 @@ export function SiteHeader({ current, prefix = "", logoSrc, solid = false }: Sit
         filled ? "bg-black/90 backdrop-blur-md border-white/[0.07]" : "bg-transparent border-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 h-14 grid grid-cols-[1fr_auto_1fr] items-center">
+      <div className="max-w-7xl mx-auto px-5 h-14 grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center">
         <a href={url("/")} className="flex items-center gap-2.5 shrink-0 justify-self-start">
           <img
             src={logoSrc}

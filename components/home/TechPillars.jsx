@@ -1,5 +1,7 @@
 "use client";
 
+import styles from "./Sections.module.css";
+
 import Image from "next/image";
 import { motion } from "framer-motion";
 
@@ -32,8 +34,8 @@ const PILLARS = [
 
 export default function TechPillars() {
   return (
-    <section id="features" className="py-28 px-5">
-      <div className="max-w-6xl mx-auto">
+    <section id="features" className={styles.techPillars}>
+      <div className={styles.inner}>
         {/* Section header — editorial, anchored */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-14">
           <motion.div
@@ -42,12 +44,12 @@ export default function TechPillars() {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5 }}
           >
-            <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40 mb-4">
-              <span className="w-8 h-px bg-[#38bdf8]/70" />
-              03 / Core Technology
+            <p className={styles.label}>
+
+              Core Technology
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
-              A stack chosen {" "}<br className="hidden sm:block" />
+            <h2 className={styles.heading}>
+              A stack chosen {" "}
               deliberately.
             </h2>
           </motion.div>
@@ -56,14 +58,14 @@ export default function TechPillars() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="text-white/45 text-sm leading-relaxed max-w-[260px] font-mono text-[12px] tracking-wide"
+            className="text-[color:var(--muted)] text-sm leading-relaxed max-w-[260px] text-sm "
           >
             Every component exists because it makes the engine better — not because it was trendy.
           </motion.p>
         </div>
 
         {/* Cards */}
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className="divide-y divide-white/15 border-y border-white/15">
           {PILLARS.map((p, i) => (
             <motion.div
               key={i}
@@ -71,10 +73,10 @@ export default function TechPillars() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ delay: i * 0.08, duration: 0.5 }}
-              className={`group relative flex flex-col bg-[#0b0c0e] p-7 border border-white/[0.08] transition-all duration-300 hover:border-white/[0.16]`}
+              className={styles.pillar}
             >
               {/* Index + logo row */}
-              <div className="mb-6 flex items-center justify-between">
+              <div className="flex items-center gap-4">
                 <div className="w-10 h-10 rounded-md bg-white/[0.04] border border-white/[0.08] flex items-center justify-center">
                   <Image
                     src={p.logo}
@@ -84,21 +86,21 @@ export default function TechPillars() {
                     className="object-contain"
                   />
                 </div>
-                <span className="font-mono text-[11px] tracking-[0.14em] text-white/20">
+                <span className="text-sm text-[color:var(--muted)]">
                   0{i + 1}
                 </span>
               </div>
 
-              <h3 className="text-white font-semibold text-[17px] tracking-tight mb-3 leading-snug">
+              <h3 className="text-white font-semibold text-xl tracking-tight leading-snug">
                 {p.title}
               </h3>
-              <p className="text-white/45 text-sm leading-relaxed mb-6">
+              <p className="text-[color:var(--muted)] text-base leading-7">
                 {p.body}
               </p>
 
               {/* Tag */}
-              <div className="mt-auto pt-4 border-t border-white/[0.06]">
-                <span className="inline-block text-[11px] text-white/35 font-mono tracking-wide">
+              <div className="text-[color:var(--accent-text)]">
+                <span className="inline-block text-sm text-[color:var(--muted)] ">
                   {p.tag}
                 </span>
               </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import styles from "./Sections.module.css";
+
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -38,8 +40,8 @@ const CHIPS = [
 
 export default function AtmosphereShowcase() {
   return (
-    <section className="py-28 px-5 bg-[#030303]">
-      <div className="max-w-6xl mx-auto">
+    <section className={styles.atmosphereShowcase}>
+      <div className={styles.inner}>
         <motion.div
           className="max-w-2xl mb-12"
           initial={{ opacity: 0, y: 16 }}
@@ -47,16 +49,16 @@ export default function AtmosphereShowcase() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5 }}
         >
-          <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40 mb-4">
-            <span className="w-8 h-px bg-[#38bdf8]/70" />
-            09 / Atmosphere, Water &amp; Light
+          <p className={styles.label}>
+
+            Atmosphere, Water &amp; Light
           </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-5 leading-tight">
+          <h2 className={styles.heading}>
             Worlds that feel
-            {" "}<br className="hidden sm:block" />
+            {" "}
             like places.
           </h2>
-          <p className="text-white/45 text-base leading-relaxed">
+          <p className="text-[color:var(--muted)] text-base leading-relaxed">
             Each of these is its own plugin with its own renderer feature — switch it off in your
             project and the frame simply draws without it.
           </p>
@@ -70,17 +72,17 @@ export default function AtmosphereShowcase() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ delay: i * 0.08, duration: 0.5 }}
-              className="flex flex-col bg-[#0b0c0e] border border-white/[0.08] hover:border-white/[0.16] transition-colors"
+              className="flex flex-col"
             >
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#0b0d10]">
+              <div className="relative aspect-[16/10] overflow-hidden bg-transparent">
                 <Image src={c.src} alt={c.title} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
               </div>
-              <div className="p-6">
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#38bdf8]/70">{c.tag}</span>
-                <h3 className="text-white font-semibold text-[17px] tracking-tight mt-2 mb-3">{c.title}</h3>
-                <p className="text-white/45 text-sm leading-relaxed">{c.body}</p>
+              <div className="py-6">
+                <span className="text-sm text-[color:var(--accent-text)]">{c.tag}</span>
+                <h3 className="text-white font-semibold text-xl tracking-tight mt-2 mb-3">{c.title}</h3>
+                <p className="text-[color:var(--muted)] text-base leading-relaxed">{c.body}</p>
                 {c.href && (
-                  <a href={c.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-4 text-sm text-[#0ea5e9] hover:text-[#38bdf8] transition-colors">
+                  <a href={c.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-4 text-sm text-[color:var(--accent-text)] hover:text-[color:var(--accent-text)] transition-colors">
                     {c.cta}
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
@@ -90,14 +92,17 @@ export default function AtmosphereShowcase() {
           ))}
         </div>
 
-        <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.08] border border-white/[0.08]">
-          {CHIPS.map(([t, d]) => (
-            <div key={t} className="bg-[#0b0c0e] px-5 py-4">
-              <div className="text-sm text-white/80 font-medium">{t}</div>
-              <div className="font-mono text-[11px] text-white/35 mt-0.5">{d}</div>
-            </div>
-          ))}
-        </div>
+        <details className={styles.expand}>
+          <summary>More rendering features</summary>
+          <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-7">
+            {CHIPS.map(([t, d]) => (
+              <div key={t} className="border-t border-white/15 py-4">
+                <div className="text-sm text-white font-semibold">{t}</div>
+                <div className="text-sm text-[color:var(--muted)] mt-0.5">{d}</div>
+              </div>
+            ))}
+          </div>
+        </details>
       </div>
     </section>
   );
