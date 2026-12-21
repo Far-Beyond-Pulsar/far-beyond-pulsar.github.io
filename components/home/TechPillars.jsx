@@ -65,7 +65,7 @@ export default function TechPillars() {
         </div>
 
         {/* Cards */}
-        <div className="divide-y divide-white/15 border-y border-white/15">
+        <div className={styles.pillars}>
           {PILLARS.map((p, i) => (
             <motion.div
               key={i}
@@ -86,9 +86,7 @@ export default function TechPillars() {
                     className="object-contain"
                   />
                 </div>
-                <span className="text-sm text-[color:var(--muted)]">
-                  0{i + 1}
-                </span>
+
               </div>
 
               <h3 className="text-white font-semibold text-xl tracking-tight leading-snug">

@@ -75,7 +75,33 @@ export function Footer() {
   if (pathname?.startsWith("/studio")) return null;
 
   return (
-    <footer className="border-t border-white/[0.07] bg-black">
+    <footer className="relative isolate overflow-hidden border-t border-white/[0.07] bg-black">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center select-none overflow-hidden">
+        <svg
+          viewBox="0 0 1400 390"
+          className="w-[96%] max-w-[1600px] overflow-visible"
+          aria-hidden="true"
+        >
+          <text
+            x="700"
+            y="195"
+            textAnchor="middle"
+            dominantBaseline="central"
+            fontFamily="var(--font-inter), sans-serif"
+            fontSize="340"
+            fontWeight="700"
+            letterSpacing="0"
+            textLength="1360"
+            lengthAdjust="spacingAndGlyphs"
+            fill="var(--landing-bg, #000)"
+            stroke="rgba(255, 255, 255, 0.14)"
+            strokeWidth="2"
+            paintOrder="stroke fill"
+          >
+            PULSAR
+          </text>
+        </svg>
+      </div>
       <div className="max-w-7xl mx-auto px-5 pt-16 pb-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-14">
           {/* Brand */}
