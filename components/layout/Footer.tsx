@@ -135,7 +135,7 @@ export function Footer() {
 
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/25">
-            © {new Date().getFullYear()} Far Beyond Dev — MIT license
+            © {new Date().getFullYear()} Far Beyond Dev — MPL 2.0 license
           </p>
           <div className="flex items-center gap-5">
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/15 hidden sm:block">

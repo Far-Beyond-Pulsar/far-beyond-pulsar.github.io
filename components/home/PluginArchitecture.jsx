@@ -96,7 +96,7 @@ export default function PluginArchitecture() {
                 Pulsar.toml
               </code>
               . Disabled, a kind is simply absent and the frame draws without it. First-party plugins
-              are MIT-licensed and live in their own repositories.
+              are MPL 2.0-licensed and live in their own repositories.
             </p>
             <p className="text-sm text-[color:var(--muted)]">
               25+ first-party plugins
